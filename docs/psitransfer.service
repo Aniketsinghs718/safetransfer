@@ -1,0 +1,18 @@
+[Unit]
+Description=Safetransfer
+Documentation=https://github.com/psi-4ward/Safetransfer
+After=network.target
+
+[Service]
+Type=simple
+User=Safetransfer
+Restart=on-failure
+
+Environment=NODE_ENV=production
+Environment=Safetransfer_PORT=8080
+
+WorkingDirectory=/opt/Safetransfer
+ExecStart=/usr/bin/node app.js
+
+[Install]
+WantedBy=multi-user.target
